@@ -1,0 +1,1422 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0b29;
+  --glow: rgb(124 58 237 / 0.2);
+  --surface: #1a153d;
+  --inset: #120d30;
+  --ink: #f5f4ff;
+  --muted: #aaa5cf;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --track: rgb(255 255 255 / 0.1);
+  --focus: #67d7ee;
+  --primary: linear-gradient(135deg, #7c3aed, #4f46e5);
+  --danger: #fb7185;
+
+  /* Chart gradients: mastery, today's goal, weekly activity */
+  --cyan: #06b6d4;
+  --blue: #3b82f6;
+  --pink: #ec4899;
+  --violet: #8b5cf6;
+  --amber: #f59e0b;
+  --orange: #f97316;
+
+  /* Heatmap steps, from a light day to one that met the goal */
+  --heat-1: #58303d;
+  --heat-2: #a24b2c;
+  --heat-3: #f97316;
+  --heat-4: #fcc34a;
+
+  --blue-bg: rgb(59 130 246 / 0.2);
+  --blue-ink: #a5ccff;
+  --amber-bg: rgb(245 158 11 / 0.18);
+  --amber-ink: #fcd34d;
+  --green-bg: rgb(16 185 129 / 0.18);
+  --green-ink: #6ee7b7;
+  --red-bg: rgb(244 63 94 / 0.2);
+  --red-ink: #fda4af;
+
+  --radius: 20px;
+  --shadow: 0 8px 24px rgb(4 2 18 / 0.35);
+  --shadow-hover: 0 14px 36px rgb(4 2 18 / 0.55);
+}
+
+/* Darker chart colors, so the marks still stand out on white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f3fb;
+  --glow: transparent;
+  --surface: #ffffff;
+  --inset: #f4f3fb;
+  --ink: #1c1740;
+  --muted: #625d85;
+  --line: #e4e1f2;
+  --line-strong: #cbc6e2;
+  --track: #e6e3f3;
+  --focus: #3f63d6;
+  --danger: #be1f45;
+
+  --cyan: #0891b2;
+  --blue: #2563eb;
+  --pink: #db2777;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --orange: #ea580c;
+
+  --heat-1: #fbd9a5;
+  --heat-2: #f5a742;
+  --heat-3: #dd6b10;
+  --heat-4: #9a3412;
+
+  --blue-bg: #e3ecfd;
+  --blue-ink: #2a4f9e;
+  --amber-bg: #fdefd0;
+  --amber-ink: #80540a;
+  --green-bg: #dcf3e4;
+  --green-ink: #1f6a41;
+  --red-bg: #fce4e3;
+  --red-ink: #9c2f33;
+
+  --shadow: 0 1px 2px rgb(28 23 64 / 0.04), 0 6px 20px rgb(28 23 64 / 0.06);
+  --shadow-hover: 0 2px 4px rgb(28 23 64 / 0.05), 0 12px 30px rgb(28 23 64 / 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(56rem 28rem at 75% -8rem, var(--glow), transparent) no-repeat var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  background-origin: border-box;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  filter: brightness(1.12);
+}
+
+.btn-danger {
+  background: #be1f45;
+  border-color: #be1f45;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #a01839;
+  border-color: #a01839;
+}
+
+.btn-large {
+  min-height: 50px;
+  width: 100%;
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-text:hover {
+  color: var(--ink);
+}
+
+.btn-text.danger:hover {
+  color: var(--danger);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-icon {
+  width: 44px;
+  padding: 0;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-button.danger:hover {
+  background: var(--red-bg);
+  color: var(--danger);
+}
+
+.new-deck {
+  gap: 6px;
+}
+
+/* Phones: the icon alone, since the button has an accessible name. */
+@media (max-width: 479px) {
+  .new-deck {
+    width: 44px;
+    padding: 0;
+  }
+
+  .new-deck span {
+    display: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- Pills ---------- */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-new {
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+}
+
+.pill-learning {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.pill-mastered {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+
+/* ---------- Library ---------- */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  font-size: 0.9375rem;
+}
+
+.panel .muted {
+  font-size: 0.8125rem;
+}
+
+/* The chart sits beside its title and caption. */
+.panel-stat {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 0 16px;
+}
+
+.panel-stat h2 {
+  align-self: end;
+}
+
+.panel-stat .muted {
+  align-self: start;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.panel-stat .chart {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  height: 60px;
+}
+
+.donut {
+  width: min(100%, 60px);
+  overflow: visible;
+}
+
+.gauge {
+  position: relative;
+  width: min(100%, 108px);
+}
+
+.gauge svg {
+  display: block;
+  overflow: visible;
+}
+
+.arc-track,
+.arc-fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.arc-track {
+  stroke: var(--track);
+}
+
+.grad-mastery-from {
+  stop-color: var(--cyan);
+}
+
+.grad-mastery-to {
+  stop-color: var(--blue);
+}
+
+.grad-today-from {
+  stop-color: var(--pink);
+}
+
+.grad-today-to {
+  stop-color: var(--violet);
+}
+
+.chart-value {
+  position: absolute;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.gauge-value {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.gauge-value small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* The top padding is room for the hover value, clear of the title. */
+.week {
+  flex: 1;
+  min-height: 88px;
+  padding-top: 18px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.day-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 22px;
+  border-radius: 6px;
+  background: var(--track);
+}
+
+.day-bar {
+  width: 100%;
+  min-height: 4px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(0deg, var(--orange), var(--amber));
+}
+
+.day:hover .day-bar,
+.day:focus .day-bar {
+  filter: brightness(1.15);
+}
+
+.day-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.today .day-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.day-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.day:hover .day-tip,
+.day:focus .day-tip {
+  opacity: 1;
+}
+
+.heat-body {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.heat-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.heat-info strong {
+  color: var(--ink);
+}
+
+.heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.heat-legend span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.heat-legend span:first-of-type {
+  margin-left: 4px;
+}
+
+.heat-legend span:last-of-type {
+  margin-right: 4px;
+}
+
+.heat-sample {
+  margin-left: auto;
+}
+
+.heat-sample button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* 188px fits 12px cells with 4px gaps. In narrower cards the cells shrink, and
+   the labels follow because they use the same tracks. */
+.heat-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 188px);
+  justify-content: center;
+  gap: 6px 8px;
+  width: 100%;
+}
+
+.heat-months,
+.heat-days,
+.heat-cells {
+  display: grid;
+  gap: 4px;
+}
+
+.heat-months,
+.heat-days {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 12px;
+}
+
+.heat-months {
+  grid-column: 2;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  min-height: 12px;
+  white-space: nowrap;
+}
+
+/* Takes its height from the cells beside it, never the other way round. */
+.heat-days {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  height: 0;
+  min-height: 100%;
+}
+
+.heat-cells {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat-cells li {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.heat-cells .future {
+  visibility: hidden;
+}
+
+.heat-cells .today {
+  box-shadow: 0 0 0 1.5px var(--muted);
+}
+
+.heat-cells li:hover,
+.heat-cells li:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+
+.heat-0 {
+  background: var(--track);
+}
+
+.heat-1 {
+  background: var(--heat-1);
+}
+
+.heat-2 {
+  background: var(--heat-2);
+}
+
+.heat-3 {
+  background: var(--heat-3);
+}
+
+.heat-4 {
+  background: var(--heat-4);
+}
+
+.heat-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: none;
+  pointer-events: none;
+}
+
+.heat-tip.visible {
+  display: block;
+}
+
+.mastery {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.mastery .progress {
+  grid-column: auto;
+}
+
+.new-deck-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.new-deck-tile:hover {
+  border-color: var(--focus);
+  color: var(--ink);
+}
+
+.deck-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.deck-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+
+.deck-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.deck-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.deck-card-head .icon-button {
+  margin: -8px -10px -8px 0;
+}
+
+.deck-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable; the buttons below sit above this layer. */
+.deck-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.deck-link:focus-visible {
+  outline: none;
+}
+
+.deck-link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.deck-card .btn,
+.deck-card .icon-button {
+  position: relative;
+  z-index: 1;
+}
+
+.deck-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: auto;
+}
+
+.empty {
+  margin-top: 14px;
+  padding: 40px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Deck ---------- */
+
+.deck-hero {
+  display: grid;
+  gap: 14px;
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 12px;
+}
+
+.card-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.card-row {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.card-row p {
+  white-space: pre-wrap;
+}
+
+.card-front {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card-row-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-row-foot .pill {
+  margin-right: auto;
+}
+
+/* ---------- Study ---------- */
+
+.page-study {
+  max-width: 640px;
+}
+
+.study-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 16px 0 24px;
+}
+
+.study-head .btn-text {
+  justify-self: start;
+}
+
+.study-head h1 {
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counter {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  transition: width 0.35s ease;
+}
+
+.stage {
+  perspective: 1200px;
+}
+
+.flashcard {
+  display: grid;
+  min-height: 320px;
+  border-radius: 24px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Both faces share one grid cell, so the card grows to fit the longer one. */
+.face {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: 24px;
+  border-radius: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.face-back {
+  transform: rotateY(180deg);
+}
+
+.face small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.face p {
+  align-self: center;
+  padding: 16px 0 32px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Hidden with visibility so the layout doesn't jump when the card flips. */
+.ratings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+  visibility: hidden;
+}
+
+.ratings.visible {
+  visibility: visible;
+}
+
+.rate {
+  display: grid;
+  justify-items: center;
+  padding: 10px 4px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rate small {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.rate:hover,
+.rate[aria-pressed="true"] {
+  border-color: currentColor;
+}
+
+.rate-again {
+  background: var(--red-bg);
+  color: var(--red-ink);
+}
+
+.rate-hard {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.rate-good {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+
+.rate-easy {
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+}
+
+.study-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.study-nav .btn {
+  padding: 0 8px;
+}
+
+.hint {
+  display: none;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .hint {
+    display: block;
+  }
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 48px;
+  padding: 36px 20px 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.summary h1:focus {
+  outline: none;
+}
+
+.summary-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green-ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.summary-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.summary-counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 12px 4px;
+  border-radius: 14px;
+}
+
+.summary-counts dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.summary-counts dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.summary-actions {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(4 2 18 / 0.4);
+}
+
+dialog::backdrop {
+  background: rgb(8 5 26 / 0.65);
+}
+
+dialog h2 {
+  margin-bottom: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--inset);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.form-message {
+  min-height: 1.5em;
+  color: var(--green-ink);
+  font-size: 0.875rem;
+}
+
+.form-message.error {
+  color: var(--danger);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- Import ---------- */
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* Visually hidden, but still focusable; the label is the visible control. */
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.dropzone {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 36px 16px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone:hover,
+.drag-over .dropzone {
+  border-color: var(--focus);
+  background: var(--blue-bg);
+}
+
+.dropzone:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.import-help {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.import-progress {
+  display: grid;
+  gap: 10px;
+  padding: 28px 0 20px;
+}
+
+.indeterminate .progress-fill {
+  width: 35%;
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(290%);
+  }
+}
+
+.dialog-wide {
+  width: min(680px, calc(100vw - 32px));
+}
+
+.import-preview {
+  display: grid;
+  gap: 8px;
+  max-height: 42vh;
+  margin: 12px 0;
+  overflow-y: auto;
+}
+
+.import-preview li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--inset);
+}
+
+.edit-fields {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.edit-fields textarea {
+  width: 100%;
+  max-height: 200px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.edit-fields textarea:hover {
+  border-color: var(--line-strong);
+}
+
+.edit-fields .edit-front {
+  font-weight: 600;
+}
+
+.edit-fields .edit-back {
+  color: var(--muted);
+}
+
+.empty-deck {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 560px;
+  margin: 24px auto 0;
+}
+
+.empty-deck .btn {
+  gap: 8px;
+}
+
+.empty-deck .dropzone {
+  align-content: center;
+  width: 100%;
+  min-height: 220px;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* An empty deck highlights its own drop box instead. */
+body.drag-over:not(:has(.empty-deck))::after {
+  content: "Drop your file to import it";
+  position: fixed;
+  inset: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--focus);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 640px) {
+  .page {
+    padding-inline: 24px;
+  }
+
+  .deck-hero {
+    padding: 28px;
+  }
+
+  .deck-hero .btn-large {
+    width: auto;
+    min-width: 180px;
+    justify-self: start;
+  }
+
+  .card-row {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .face p {
+    font-size: 1.625rem;
+  }
+}
+
+/* Half-width cards on small screens: everything inside scales down to fit. */
+@media (min-width: 480px) and (max-width: 699px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .panel h2 {
+    font-size: 0.875rem;
+  }
+
+  .panel-stat {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+
+  .gauge-value {
+    font-size: 1rem;
+  }
+
+  .heat-chart {
+    column-gap: 6px;
+  }
+
+  .heat-months,
+  .heat-days,
+  .heat-cells {
+    gap: 3px;
+  }
+}
+
+/* Phones: two columns would be too narrow to read. */
+@media (max-width: 479px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation-duration: 4s !important;
+  }
+}
