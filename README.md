@@ -1,22 +1,52 @@
+<div align="center">
+
 # Flashcards
 
-A flashcard study app that runs entirely in the browser. Create decks by hand, or turn your notes, slides and screenshots into draft cards, then study them and track your progress.
+**Turn notes, slides and screenshots into flashcards, then study them and watch your progress grow.**
 
-There is no account and no server. Decks and progress are saved in your browser's localStorage, and imported files are read on your device and never uploaded.
+[![Live demo](https://img.shields.io/badge/Live_demo-Open_the_app-7c3aed?style=for-the-badge&logo=vercel&logoColor=white)](https://flashcard-app-ten-psi.vercel.app/)
 
-## Features
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
+![Tested with Playwright](https://img.shields.io/badge/Tested_with-Playwright-2ead33)
 
-**Decks**
+![Dashboard with progress charts above the deck library, in the dark theme](docs/screenshots/dashboard-dark.png)
 
-- Create and delete decks, and add, edit and delete cards
-- New, Learning and Mastered status for every card
-- Starter decks on first launch
+</div>
 
-**Study mode**
+A flashcard app that runs entirely in the browser, built with TypeScript and no UI framework. There is no account and no server: decks are saved in your browser, and imported files are read on your device and never uploaded.
 
-- 3D flip cards with a live progress bar
-- Again, Hard, Good and Easy ratings that set each card's status and next due date
-- Shuffle, and a summary at the end with the option to review missed cards
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/study-mode.png" alt="Study mode showing a flipped card with Again, Hard, Good and Easy buttons"></td>
+    <td width="50%"><img src="docs/screenshots/import.png" alt="Import window with a drop box and a list of supported file types"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Study mode</b><br>Flip, rate and move on</td>
+    <td align="center"><b>Import</b><br>Six file formats, all read on your device</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/empty-deck.png" alt="Empty deck with an Add card manually button above a drag-and-drop box"></td>
+    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard and deck library in the light theme"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Empty deck</b><br>Add a card or drop in a file</td>
+    <td align="center"><b>Light theme</b><br>One click to switch</td>
+  </tr>
+</table>
+
+## Key features
+
+- **Progress dashboard:** a 2×2 grid with an overall mastery ring, a daily goal gauge, a 7-day bar chart and a 12-week study heatmap. The charts are hand-built with CSS and inline SVG.
+- **Deck library:** as many decks as you like, each showing its mastery and its New, Learning and Mastered counts.
+- **Drag-and-drop import:** drop in a CSV, TXT, PDF, PPTX, PNG or JPG file, then edit the cards before you save them.
+- **Study mode:** 3D flip cards with a live progress bar, keyboard shortcuts, and ratings that decide when each card is next due.
+- **Light and dark themes:** your choice is remembered.
+- **Saved automatically:** decks and progress are kept in localStorage, so they are there when you come back in the same browser.
+
+### Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
@@ -24,38 +54,36 @@ There is no account and no server. Decks and progress are saved in your browser'
 | `←` `→` | Previous or next card |
 | `1` to `4` | Rate Again, Hard, Good or Easy (after flipping) |
 
-**Dashboard**
-
-- Overall mastery, daily goal, 7-day activity and a 12-week study heatmap
-- Dark and light themes
-- Responsive layout for phones and desktops
-
-**Import**
-
-Drag a file anywhere onto the library or a deck. You can edit or remove every card before importing.
+### How files become cards
 
 | File | How cards are made |
 | --- | --- |
-| CSV, TSV | Question and answer columns, with or without a header row |
+| CSV | Question and answer columns, with or without a header row |
 | TXT | `term - definition` lines, `Q:` / `A:` lines, Anki and Quizlet exports, or plain notes |
 | PDF, PPTX | Drafts from headings, slide titles, definitions and sentences |
 | PNG, JPG | Drafts from text recognized in the image (English only) |
 
-Scanned PDFs have no text to read, so import their pages as images instead. Older `.ppt` files need to be saved as `.pptx` first.
+Scanned PDFs have no text to read, so import their pages as images instead.
 
 ## Tech stack
 
-- [TypeScript](https://www.typescriptlang.org/), with no UI framework
-- [Vite](https://vite.dev/) for development and builds
-- Plain CSS and inline SVG for the interface and charts
-- [PDF.js](https://mozilla.github.io/pdf.js/), [JSZip](https://stuk.github.io/jszip/) and [Tesseract.js](https://github.com/naptha/tesseract.js) for reading files, each loaded only when needed
-- [Playwright](https://playwright.dev/) for tests
+| | |
+| --- | --- |
+| **Language** | [TypeScript](https://www.typescriptlang.org/), no UI framework |
+| **Build tool** | [Vite](https://vite.dev/) |
+| **Interface** | Plain CSS and inline SVG |
+| **File reading** | [PDF.js](https://mozilla.github.io/pdf.js/), [JSZip](https://stuk.github.io/jszip/) and [Tesseract.js](https://github.com/naptha/tesseract.js), each loaded only when needed |
+| **Storage** | Browser localStorage |
+| **Tests** | [Playwright](https://playwright.dev/) |
+| **Hosting** | [Vercel](https://vercel.com/) |
 
-## Getting started
+## Run it locally
 
 You need [Node.js](https://nodejs.org/) 22.13 or newer.
 
 ```bash
+git clone https://github.com/cawotlynn/flashcard-app.git
+cd flashcard-app
 npm install
 npm run dev
 ```
@@ -68,15 +96,6 @@ Then open the address shown in the terminal, usually <http://localhost:5173>.
 | `npm run build` | Checks types and builds the site into `dist` |
 | `npm run preview` | Serves the production build locally |
 | `npm test` | Builds the app and runs the tests (needs Google Chrome installed) |
-
-## Deployment
-
-The build is a static site, so any static host works. On [Vercel](https://vercel.com/), import the repository and keep the detected Vite settings:
-
-- Build command: `npm run build`
-- Output directory: `dist`
-
-No environment variables or rewrite rules are needed, because pages use hash URLs such as `#/deck/...`.
 
 ## Project structure
 
