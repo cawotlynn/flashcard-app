@@ -1,0 +1,2 @@
+# Test files must stay byte-for-byte identical
+tests/fixtures/** -text
