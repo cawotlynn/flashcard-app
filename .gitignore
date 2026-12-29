@@ -26,3 +26,9 @@ dist-ssr
 # Playwright
 test-results
 playwright-report
+
+# Environment files and Vercel project link
+.env
+.env.*
+!.env.example
+.vercel
