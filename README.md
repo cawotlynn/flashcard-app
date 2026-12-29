@@ -20,11 +20,19 @@ A flashcard app that runs entirely in the browser, built with TypeScript and no 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/study-mode.png" alt="Study mode showing a flipped card with Again, Hard, Good and Easy buttons"></td>
+    <td width="50%"><img src="docs/screenshots/study-question.png" alt="Study mode showing the question side of a card"></td>
+    <td width="50%"><img src="docs/screenshots/study-answer.png" alt="Study mode showing the answer with Again, Hard, Good and Easy buttons"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Study mode: question</b><br>Press Space or click to flip</td>
+    <td align="center"><b>Study mode: answer</b><br>Rate it to set when it's due next</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/deck.png" alt="Deck page listing cards with their status and Edit and Delete buttons"></td>
     <td width="50%"><img src="docs/screenshots/import.png" alt="Import window with a drop box and a list of supported file types"></td>
   </tr>
   <tr>
-    <td align="center"><b>Study mode</b><br>Flip, rate and move on</td>
+    <td align="center"><b>Deck page</b><br>Every card and its status at a glance</td>
     <td align="center"><b>Import</b><br>Six file formats, all read on your device</td>
   </tr>
   <tr>
